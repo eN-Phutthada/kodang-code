@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-zzz-bg-dark: #121212;
+  --color-zzz-bg-light: #f2f2f2;
+
+  --color-zzz-panel-dark: #1e1e1e;
+  --color-zzz-panel-light: #ffffff;
+
+  --color-zzz-text-dark: #ebf6db;
+  --color-zzz-text-light: #121212;
+
+  --color-zzz-neon-green: #d6f633;
+  --color-zzz-neon-cyan: #21a4a7;
+  --color-zzz-neon-pink: #ee4266;
+
+  --color-zzz-border-dark: #333333;
+  --color-zzz-border-light: #d1d1d1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    color-scheme: dark light;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* เพิ่ม Utilities ลวดลายสไตล์ ZZZ */
+@layer utilities {
+
+  /* ลายจุดพื้นหลัง */
+  .pattern-dots {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.15) 2px, transparent 2px);
+    background-size: 24px 24px;
+  }
+
+  .dark .pattern-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+  }
+
+  /* แถบสี Caution Tape (เหลือง-ดำ) */
+  .bg-warning-tape {
+    background-image: repeating-linear-gradient(-45deg,
+        #121212,
+        #121212 10px,
+        #d6f633 10px,
+        #d6f633 20px);
+  }
 }
